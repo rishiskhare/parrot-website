@@ -1,0 +1,64 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import PlatformDownloadButton from "../components/PlatformDownloadButton";
+import AudioPlayer from "../components/AudioPlayer";
+import Separator from "../components/Separator.astro";
+---
+
+<style>
+    p {
+        margin-bottom: 0;
+    }
+</style>
+
+<MainLayout
+    title="Parrot"
+    description="Parrot is a cross platform, open-source, text-to-speech application for your computer"
+    showHero={true}
+    heroTitle="hear any text read aloud"
+    heroSubtitle="the free and open source app for text to speech"
+>
+    <div class="flex flex-col items-center gap-12">
+        <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 items-center">
+            <PlatformDownloadButton client:load />
+            <a href="/download">other platforms</a>
+        </div>
+        <AudioPlayer client:load />
+        <Separator />
+        <div class="w-full grid grid-cols-1 md:grid-cols-2 md:gap-12 gap-4">
+            <div class="space-y-1">
+                <h2>Free</h2>
+                <p>
+                    Accessibility tooling belongs in everyone's hands, not
+                    behind a paywall.
+                </p>
+            </div>
+            <div class="space-y-1">
+                <h2>Open Source</h2>
+                <p>
+                    Together we can build further. Extend Parrot for yourself and
+                    contribute to something bigger.
+                </p>
+            </div>
+            <div class="space-y-1">
+                <h2>Private</h2>
+                <p>
+                    Your text stays on your computer. Get audio
+                    without sending anything to the cloud.
+                </p>
+            </div>
+            <div class="space-y-1">
+                <h2>Simple</h2>
+                <p>
+                    One tool, one job. Select any text, press a
+                    shortcut, and hear it read aloud.
+                </p>
+            </div>
+        </div>
+        <Separator />
+        <div class="w-full text-center text-sm text-handy-text/70 space-y-2 mt-4">
+            <p>Parrot is a fork of <a href="https://github.com/cjpais/handy" target="_blank" class="underline hover:text-handy-text transition-colors">Handy</a> by CJ Pais, released under the MIT License.</p>
+            <p>The original project provided the Tauri architecture, audio pipeline, and UI foundation that made Parrot possible, including this website.</p>
+        </div>
+    </div>
+</MainLayout>

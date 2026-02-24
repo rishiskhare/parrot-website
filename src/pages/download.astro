@@ -1,0 +1,89 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { Image } from "astro:assets";
+import platformIcon from "../images/icon.png";
+import PlatformSection from "../components/PlatformSection.astro";
+import DownloadButton from "../components/DownloadButton.astro";
+import { PLATFORM_DOWNLOADS, VERSION_TAG } from "../config/downloads";
+---
+
+<MainLayout
+    title="Download Parrot"
+    description="Download Parrot - the free and open source text to speech application for Windows, macOS, and Linux"
+>
+    <div class="flex flex-col items-center gap-6 w-full">
+        <Image
+            src={platformIcon}
+            width={512}
+            class={"w-64"}
+            alt="The Parrot logo, a green icon."
+        />
+
+        <div class="flex flex-col items-center gap-0">
+            <h1 class="!mb-0">Download Parrot</h1>
+            <div class="text-handy-text/70 font-semibold">{VERSION_TAG}</div>
+        </div>
+
+        <div class="flex flex-col w-64 sm:w-80 gap-6">
+            <PlatformSection title="Mac">
+                {
+                    PLATFORM_DOWNLOADS.mac.map((download) => (
+                        <DownloadButton
+                            href={download.href}
+                            label={download.label}
+                            extension={download.extension}
+                        />
+                    ))
+                }
+            </PlatformSection>
+
+            <PlatformSection title="Windows (x64)">
+                {
+                    PLATFORM_DOWNLOADS.windowsX64.map((download) => (
+                        <DownloadButton
+                            href={download.href}
+                            label={download.label}
+                            extension={download.extension}
+                        />
+                    ))
+                }
+            </PlatformSection>
+
+            <PlatformSection title="Windows (ARM)">
+                {
+                    PLATFORM_DOWNLOADS.windowsArm.map((download) => (
+                        <DownloadButton
+                            href={download.href}
+                            label={download.label}
+                            extension={download.extension}
+                        />
+                    ))
+                }
+            </PlatformSection>
+
+            <PlatformSection title="Linux (x64)">
+                {
+                    PLATFORM_DOWNLOADS.linuxX64.map((download) => (
+                        <DownloadButton
+                            href={download.href}
+                            label={download.label}
+                            extension={download.extension}
+                        />
+                    ))
+                }
+            </PlatformSection>
+
+            <PlatformSection title="Linux (ARM)">
+                {
+                    PLATFORM_DOWNLOADS.linuxArm.map((download) => (
+                        <DownloadButton
+                            href={download.href}
+                            label={download.label}
+                            extension={download.extension}
+                        />
+                    ))
+                }
+            </PlatformSection>
+        </div>
+    </div>
+</MainLayout>
