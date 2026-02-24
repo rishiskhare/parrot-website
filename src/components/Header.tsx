@@ -47,7 +47,7 @@ const Header: React.FC<HeaderProps> = ({ currentPath = "" }) => {
           <a
             key={item.label || item.ariaLabel || idx}
             href={item.href}
-            className={`text-handy-text/80 hover:text-handy-text transition-colors font-medium ${item.path ? getNavLinkClass(item.path) : ""}`}
+            className={`font-medium ${item.path ? getNavLinkClass(item.path) : ""}`}
             target={item.external ? "_blank" : undefined}
             rel={item.external ? "noopener noreferrer" : undefined}
             aria-label={item.ariaLabel}
@@ -86,7 +86,7 @@ const Header: React.FC<HeaderProps> = ({ currentPath = "" }) => {
           <a
             key={item.label || item.ariaLabel || idx}
             href={item.href}
-            className={`text-2xl font-medium text-handy-text/90 hover:text-handy-pink transition-colors ${item.path ? getNavLinkClass(item.path) : ""} ${item.icon ? "flex items-center gap-2" : ""}`}
+            className={`text-2xl font-medium ${item.path ? getNavLinkClass(item.path) : ""} ${item.icon ? "flex items-center gap-2" : ""}`}
             target={item.external ? "_blank" : undefined}
             rel={item.external ? "noopener noreferrer" : undefined}
             onClick={() => setIsMenuOpen(false)}
