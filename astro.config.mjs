@@ -4,12 +4,9 @@ import mdx from "@astrojs/mdx";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://handy.computer",
+  site: "https://parrot.rishiskhare.com",
   integrations: [react(), mdx()],
   output: "static",
-  build: {
-    format: "file",
-  },
   vite: {
     plugins: [tailwindcss()],
   },
