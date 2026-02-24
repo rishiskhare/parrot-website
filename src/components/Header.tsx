@@ -38,7 +38,7 @@ const Header: React.FC<HeaderProps> = ({ currentPath = "" }) => {
       role="banner"
     >
       <a href="/">
-        <img src="/parrot-text.webp" alt="Parrot" className="h-10 sm:h-12" />
+        <img src="/parrot-text.webp" alt="Parrot" className="h-12 sm:h-14" />
       </a>
 
       {/* Desktop Navigation */}
