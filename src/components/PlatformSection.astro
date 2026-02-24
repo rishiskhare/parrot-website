@@ -1,13 +1,15 @@
 ---
 export interface Props {
     title: string;
+    description?: string;
 }
 
-const { title } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
 <div>
     <h4>{title}</h4>
+    {description && <p class="text-sm text-handy-text/70 mb-3 -mt-2">{description}</p>}
     <div class="flex flex-col gap-2">
         <slot />
     </div>

@@ -25,7 +25,7 @@ import { PLATFORM_DOWNLOADS, VERSION_TAG } from "../config/downloads";
         </div>
 
         <div class="flex flex-col w-64 sm:w-80 gap-6">
-            <PlatformSection title="Mac">
+            <PlatformSection title="Mac" description="For Apple Silicon (M1/M2/M3/M4)">
                 {
                     PLATFORM_DOWNLOADS.mac.map((download) => (
                         <DownloadButton
@@ -37,7 +37,7 @@ import { PLATFORM_DOWNLOADS, VERSION_TAG } from "../config/downloads";
                 }
             </PlatformSection>
 
-            <PlatformSection title="Windows (x64)">
+            <PlatformSection title="Windows (x64)" description="For standard Intel and AMD processors">
                 {
                     PLATFORM_DOWNLOADS.windowsX64.map((download) => (
                         <DownloadButton
@@ -49,7 +49,7 @@ import { PLATFORM_DOWNLOADS, VERSION_TAG } from "../config/downloads";
                 }
             </PlatformSection>
 
-            <PlatformSection title="Windows (ARM)">
+            <PlatformSection title="Windows (ARM)" description="For Snapdragon and Copilot+ PCs">
                 {
                     PLATFORM_DOWNLOADS.windowsArm.map((download) => (
                         <DownloadButton
@@ -61,7 +61,7 @@ import { PLATFORM_DOWNLOADS, VERSION_TAG } from "../config/downloads";
                 }
             </PlatformSection>
 
-            <PlatformSection title="Linux (x64)">
+            <PlatformSection title="Linux (x64)" description="For standard Intel and AMD processors">
                 {
                     PLATFORM_DOWNLOADS.linuxX64.map((download) => (
                         <DownloadButton
@@ -73,7 +73,7 @@ import { PLATFORM_DOWNLOADS, VERSION_TAG } from "../config/downloads";
                 }
             </PlatformSection>
 
-            <PlatformSection title="Linux (ARM)">
+            <PlatformSection title="Linux (ARM)" description="For Raspberry Pi and ARM-based machines">
                 {
                     PLATFORM_DOWNLOADS.linuxArm.map((download) => (
                         <DownloadButton
