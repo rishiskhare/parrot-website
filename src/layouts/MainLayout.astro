@@ -74,15 +74,19 @@ const currentPath = pathname.slice(1);
         <meta name="language" content="English" />
     </head>
     <body
-        class="flex flex-col max-w-[680px] mx-auto gap-8 sm:gap-12 px-4 min-h-screen"
+        class="flex flex-col max-w-[680px] w-full mx-auto px-4 min-h-screen"
     >
         <a
             href="#main-content"
-            class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-handy-pink px-4 py-2 rounded"
+            class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-handy-pink px-4 py-2 rounded z-50"
         >
             Skip to main content
         </a>
-        <Header currentPath={currentPath} client:load />
+        <div class="h-[80px] sm:h-[96px] w-full shrink-0">
+            <Header currentPath={currentPath} client:load />
+        </div>
+
+        <div class="flex flex-col gap-8 sm:gap-12 w-full flex-grow pb-12">
 
         {
             showHero && (
@@ -109,6 +113,7 @@ const currentPath = pathname.slice(1);
         <main id="main-content" role="main" class="w-full flex-grow">
             <slot />
         </main>
+        </div>
         <Footer />
     </body>
 </html>

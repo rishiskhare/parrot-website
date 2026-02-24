@@ -34,7 +34,7 @@ const Header: React.FC<HeaderProps> = ({ currentPath = "" }) => {
 
   return (
     <header
-      className="flex justify-between w-full pt-8 pb-4 items-center relative z-50"
+      className="flex justify-between w-full h-full items-center relative z-50"
       role="banner"
     >
       <a href="/">
