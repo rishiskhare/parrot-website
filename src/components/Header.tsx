@@ -16,24 +16,12 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ currentPath = "" }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkIsMobile = () => {
-      setIsMobile(window.innerWidth < 640);
-    };
-
-    checkIsMobile();
-    window.addEventListener("resize", checkIsMobile);
-
-    return () => window.removeEventListener("resize", checkIsMobile);
-  }, []);
 
   const getNavLinkClass = (path: string) => {
     return currentPath === path ? "!text-handy-pink" : "";
   };
 
-  const navItems: NavItem[] = [
+  const navItems = [
     { href: "/download", label: "download", path: "download" },
     { href: "/about", label: "about", path: "about" },
     {
@@ -46,20 +34,20 @@ const Header: React.FC<HeaderProps> = ({ currentPath = "" }) => {
 
   return (
     <header
-      className="flex justify-between w-full sm:pt-8 pt-4 items-center relative"
+      className="flex justify-between w-full pt-8 pb-4 items-center relative z-50"
       role="banner"
     >
       <a href="/">
-        <img src="/parrot-text.webp" alt="Parrot" className="h-10 sm:h-16" />
+        <img src="/parrot-text.webp" alt="Parrot" className="h-10 sm:h-12" />
       </a>
 
       {/* Desktop Navigation */}
-      <div className="hidden sm:flex gap-4 items-center">
-        {navItems.map((item) => (
+      <div className="hidden sm:flex gap-6 items-center">
+        {navItems.map((item, idx) => (
           <a
-            key={item.label || item.ariaLabel}
+            key={item.label || item.ariaLabel || idx}
             href={item.href}
-            className={item.path ? getNavLinkClass(item.path) : ""}
+            className={`text-handy-text/80 hover:text-handy-text transition-colors font-medium ${item.path ? getNavLinkClass(item.path) : ""}`}
             target={item.external ? "_blank" : undefined}
             rel={item.external ? "noopener noreferrer" : undefined}
             aria-label={item.ariaLabel}
@@ -71,53 +59,49 @@ const Header: React.FC<HeaderProps> = ({ currentPath = "" }) => {
 
       {/* Mobile Menu Button */}
       <button
-        className="sm:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1"
+        className="sm:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1.5 z-50 relative"
         onClick={() => setIsMenuOpen(!isMenuOpen)}
         aria-label={isMenuOpen ? "Close menu" : "Open menu"}
         aria-expanded={isMenuOpen}
         aria-controls="mobile-menu"
       >
         <span
-          className={`w-6 h-0.5 bg-current transition-all duration-300 ${isMenuOpen ? "rotate-45 translate-y-1.5" : ""}`}
+          className={`w-6 h-0.5 bg-handy-text transition-all duration-300 ${isMenuOpen ? "rotate-45 translate-y-2" : ""}`}
         />
         <span
-          className={`w-6 h-0.5 bg-current transition-all duration-300 ${isMenuOpen ? "opacity-0" : ""}`}
+          className={`w-6 h-0.5 bg-handy-text transition-all duration-300 ${isMenuOpen ? "opacity-0" : ""}`}
         />
         <span
-          className={`w-6 h-0.5 bg-current transition-all duration-300 ${isMenuOpen ? "-rotate-45 -translate-y-1.5" : ""}`}
+          className={`w-6 h-0.5 bg-handy-text transition-all duration-300 ${isMenuOpen ? "-rotate-45 -translate-y-2" : ""}`}
         />
       </button>
 
       {/* Mobile Dropdown Menu */}
-      {isMenuOpen && isMobile && (
-        <div
-          id="mobile-menu"
-          className="absolute top-full right-0 mt-2 w-48 bg-white shadow-lg rounded-lg border border-gray-200 z-50"
-        >
-          <div className="py-2">
-            {navItems.map((item) => (
-              <a
-                key={item.label || item.ariaLabel}
-                href={item.href}
-                className={`block px-4 py-2 hover:bg-gray-50 ${item.path ? getNavLinkClass(item.path) : ""} ${item.icon ? "flex items-center gap-2" : ""}`}
-                target={item.external ? "_blank" : undefined}
-                rel={item.external ? "noopener noreferrer" : undefined}
-                onClick={() => setIsMenuOpen(false)}
-                aria-label={item.ariaLabel}
-              >
-                {item.icon ? (
-                  <>
-                    {item.icon}
-                    <span>{item.ariaLabel}</span>
-                  </>
-                ) : (
-                  item.label
-                )}
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
+      <div
+        id="mobile-menu"
+        className={`fixed inset-0 bg-white/95 backdrop-blur-md z-40 transition-all duration-300 sm:hidden flex flex-col items-center justify-center gap-8 ${isMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
+          }`}
+      >
+        {navItems.map((item, idx) => (
+          <a
+            key={item.label || item.ariaLabel || idx}
+            href={item.href}
+            className={`text-2xl font-medium text-handy-text/90 hover:text-handy-pink transition-colors ${item.path ? getNavLinkClass(item.path) : ""} ${item.icon ? "flex items-center gap-2" : ""}`}
+            target={item.external ? "_blank" : undefined}
+            rel={item.external ? "noopener noreferrer" : undefined}
+            onClick={() => setIsMenuOpen(false)}
+            aria-label={item.ariaLabel}
+          >
+            {item.icon ? (
+              <div className="scale-150 p-2">
+                {item.icon}
+              </div>
+            ) : (
+              item.label
+            )}
+          </a>
+        ))}
+      </div>
     </header>
   );
 };
