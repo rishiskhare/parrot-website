@@ -1,4 +1,4 @@
-export const VERSION = "26.2.3";
+export const VERSION = "26.2.4";
 export const VERSION_TAG = `v${VERSION}`;
 export const GITHUB_RELEASE_BASE = `https://github.com/rishiskhare/parrot/releases/download/${VERSION_TAG}`;
 
