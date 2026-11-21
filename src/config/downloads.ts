@@ -51,14 +51,16 @@ export const linksFromRelease = (tag: string, assets: ReleaseAsset[]) => {
   };
 };
 
+// Only desktops get a direct installer. Phones and tablets go to /download.
+// iPadOS Safari reports a Mac user agent, so a touch-capable "Mac" is an iPad.
 export const detectPlatform = (): Platform => {
-  if (typeof window === "undefined") return "unknown"; // safety for SSR
-  const { userAgent, platform } = window.navigator;
-
-  if (/Win/i.test(platform) || /Windows NT/i.test(userAgent)) return "windows";
-  if (/Mac/i.test(platform) || /Mac OS X/i.test(userAgent)) return "mac";
-  if (/Linux/i.test(platform)) return "linux";
-
+  if (typeof navigator === "undefined") return "unknown";
+  const ua = navigator.userAgent;
+  if (/Android|iPhone|iPad|iPod|Mobi/i.test(ua)) return "unknown";
+  if (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) return "unknown";
+  if (/Windows/.test(ua)) return "windows";
+  if (/Macintosh/.test(ua)) return "mac";
+  if (/Linux/.test(ua)) return "linux";
   return "unknown";
 };
 
