@@ -1,0 +1,27 @@
+---
+import type { Platform } from "../config/downloads";
+
+interface Props {
+    downloadLinks: Record<Platform, string>;
+}
+
+const { downloadLinks } = Astro.props;
+---
+
+<a
+    id="platform-download"
+    href={downloadLinks.unknown}
+    data-links={JSON.stringify(downloadLinks)}
+    class="text-base sm:text-xl px-6 py-4 rounded-lg bg-handy-pink !text-handy-dark-pink hover:bg-handy-light-pink"
+>
+    download parrot
+</a>
+
+<script>
+    import { detectPlatform, friendlyName } from "../config/downloads";
+
+    const link = document.getElementById("platform-download") as HTMLAnchorElement;
+    const platform = detectPlatform();
+    link.href = JSON.parse(link.dataset.links!)[platform];
+    link.textContent = `download parrot ${friendlyName(platform)}`.trim();
+</script>

@@ -1,0 +1,53 @@
+<div class="mt-4 w-64 max-w-full">
+    <button
+        id="sample-player"
+        type="button"
+        aria-pressed="false"
+        class="flex w-full items-center gap-4 bg-white/50 hover:bg-white/80 transition-all duration-300 border border-handy-text/10 px-4 py-3 rounded-full cursor-pointer shadow-sm hover:shadow active:scale-[0.98] text-left"
+    >
+        <span class="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-handy-pink text-[#3f6828] shadow-sm">
+            <svg class="w-5 h-5 fill-current translate-x-[1px]" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+        </span>
+        <span class="flex flex-col flex-1 gap-1">
+            <span class="font-semibold text-sm text-handy-text/90">Hear a sample</span>
+            <span class="block h-1.5 w-full bg-black/5 rounded-full overflow-hidden">
+                <span data-progress class="block h-full w-0 bg-handy-pink rounded-full"></span>
+            </span>
+        </span>
+    </button>
+    <audio src="/HEARME.mp3" preload="none"></audio>
+</div>
+
+<script>
+    const button = document.getElementById("sample-player")!;
+    const audio = button.parentElement!.querySelector("audio")!;
+    const progress = button.querySelector<HTMLElement>("[data-progress]")!;
+    const [playIcon, pauseIcon] = button.querySelectorAll("svg");
+
+    const render = () => {
+        const playing = !audio.paused;
+        button.setAttribute("aria-pressed", String(playing));
+        playIcon.toggleAttribute("hidden", playing);
+        pauseIcon.toggleAttribute("hidden", !playing);
+    };
+
+    button.addEventListener("click", () => {
+        if (audio.paused) audio.play().catch(render);
+        else audio.pause();
+    });
+    audio.addEventListener("play", render);
+    audio.addEventListener("pause", render);
+    audio.addEventListener("ended", () => {
+        audio.currentTime = 0;
+    });
+    audio.addEventListener("timeupdate", () => {
+        const ratio = audio.duration ? audio.currentTime / audio.duration : 0;
+        progress.style.width = `${ratio * 100}%`;
+    });
+</script>
