@@ -1,5 +1,5 @@
 ---
-import Header from "../components/Header.tsx";
+import Header from "../components/Header.astro";
 import "../styles/global.css";
 
 export interface Props {
@@ -32,9 +32,6 @@ const fullTitle = title === "Parrot" ? title : `${title} | Parrot`;
 const siteUrl = Astro.site || new URL(Astro.request.url).origin;
 const currentUrl = canonicalUrl || new URL(Astro.request.url).href;
 const fullOgImage = new URL(ogImage, siteUrl).href;
-
-const pathname = new URL(Astro.request.url).pathname;
-const currentPath = pathname.slice(1);
 ---
 
 <html lang="en">
@@ -72,14 +69,14 @@ const currentPath = pathname.slice(1);
             Skip to main content
         </a>
         <div class="h-[80px] sm:h-[96px] w-full shrink-0">
-            <Header currentPath={currentPath} client:load />
+            <Header />
         </div>
 
         <div class="flex flex-col gap-8 sm:gap-12 w-full flex-grow pb-12">
 
         {
             showHero && (
-                <section role="banner" aria-labelledby="hero-title">
+                <section aria-labelledby="hero-title">
                     <div class="flex gap-8 items-center">
                         <img
                             src="/parrot.webp"
@@ -89,9 +86,9 @@ const currentPath = pathname.slice(1);
                         <div class="flex flex-col gap-1 sm:gap-[10px]">
                             <h1 id="hero-title">{heroTitle}</h1>
                             {heroSubtitle && (
-                                <h3 class="text-handy-text/70">
+                                <p class="text-handy-text/70 font-semibold !text-[1.375rem] sm:!text-[1.75rem] !leading-[1.3] !mb-3">
                                     {heroSubtitle}
-                                </h3>
+                                </p>
                             )}
                         </div>
                     </div>
@@ -99,7 +96,7 @@ const currentPath = pathname.slice(1);
             )
         }
 
-        <main id="main-content" role="main" class="w-full flex-grow">
+        <main id="main-content" class="w-full flex-grow">
             <slot />
         </main>
         </div>
