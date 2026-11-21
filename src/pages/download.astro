@@ -4,7 +4,9 @@ import { Image } from "astro:assets";
 import platformIcon from "../images/icon.png";
 import PlatformSection from "../components/PlatformSection.astro";
 import DownloadButton from "../components/DownloadButton.astro";
-import { PLATFORM_DOWNLOADS, VERSION_TAG } from "../config/downloads";
+import { getLatestDownloads } from "../config/latestRelease";
+
+const { platformDownloads, versionTag } = await getLatestDownloads();
 ---
 
 <MainLayout
@@ -21,13 +23,13 @@ import { PLATFORM_DOWNLOADS, VERSION_TAG } from "../config/downloads";
 
         <div class="flex flex-col items-center gap-0">
             <h1 class="!mb-0">Download Parrot</h1>
-            <div class="text-handy-text/70 font-semibold">{VERSION_TAG}</div>
+            <div class="text-handy-text/70 font-semibold">{versionTag}</div>
         </div>
 
         <div class="flex flex-col w-64 sm:w-80 gap-6">
             <PlatformSection title="Mac" description="For Apple Silicon (M1/M2/M3/M4)">
                 {
-                    PLATFORM_DOWNLOADS.mac.map((download) => (
+                    platformDownloads.mac.map((download) => (
                         <DownloadButton
                             href={download.href}
                             label={download.label}
@@ -39,7 +41,7 @@ import { PLATFORM_DOWNLOADS, VERSION_TAG } from "../config/downloads";
 
             <PlatformSection title="Windows (x64)" description="For standard Intel and AMD processors">
                 {
-                    PLATFORM_DOWNLOADS.windowsX64.map((download) => (
+                    platformDownloads.windowsX64.map((download) => (
                         <DownloadButton
                             href={download.href}
                             label={download.label}
@@ -51,7 +53,7 @@ import { PLATFORM_DOWNLOADS, VERSION_TAG } from "../config/downloads";
 
             <PlatformSection title="Windows (ARM)" description="For Snapdragon and Copilot+ PCs">
                 {
-                    PLATFORM_DOWNLOADS.windowsArm.map((download) => (
+                    platformDownloads.windowsArm.map((download) => (
                         <DownloadButton
                             href={download.href}
                             label={download.label}
@@ -63,7 +65,7 @@ import { PLATFORM_DOWNLOADS, VERSION_TAG } from "../config/downloads";
 
             <PlatformSection title="Linux (x64)" description="For standard Intel and AMD processors">
                 {
-                    PLATFORM_DOWNLOADS.linuxX64.map((download) => (
+                    platformDownloads.linuxX64.map((download) => (
                         <DownloadButton
                             href={download.href}
                             label={download.label}
@@ -75,7 +77,7 @@ import { PLATFORM_DOWNLOADS, VERSION_TAG } from "../config/downloads";
 
             <PlatformSection title="Linux (ARM)" description="For Raspberry Pi and ARM-based machines">
                 {
-                    PLATFORM_DOWNLOADS.linuxArm.map((download) => (
+                    platformDownloads.linuxArm.map((download) => (
                         <DownloadButton
                             href={download.href}
                             label={download.label}

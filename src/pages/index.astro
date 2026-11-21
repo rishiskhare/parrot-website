@@ -3,6 +3,9 @@ import MainLayout from "../layouts/MainLayout.astro";
 import PlatformDownloadButton from "../components/PlatformDownloadButton";
 import AudioPlayer from "../components/AudioPlayer";
 import Separator from "../components/Separator.astro";
+import { getLatestDownloads } from "../config/latestRelease";
+
+const { downloadLinks } = await getLatestDownloads();
 ---
 
 <style>
@@ -20,7 +23,7 @@ import Separator from "../components/Separator.astro";
 >
     <div class="flex flex-col items-center gap-12">
         <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 items-center">
-            <PlatformDownloadButton client:load />
+            <PlatformDownloadButton client:load downloadLinks={downloadLinks} />
             <a href="/download">other platforms</a>
         </div>
         <AudioPlayer client:load />

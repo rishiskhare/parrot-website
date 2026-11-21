@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import {
-  DOWNLOAD_LINKS,
   detectPlatform,
   friendlyName,
   type Platform,
 } from "../config/downloads";
 
-const PlatformDownloadButton = () => {
+const PlatformDownloadButton = ({
+  downloadLinks,
+}: {
+  downloadLinks: Record<Platform, string>;
+}) => {
   const [platform, setPlatform] = useState<Platform>("unknown");
 
   useEffect(() => {
@@ -15,7 +18,7 @@ const PlatformDownloadButton = () => {
 
   return (
     <a
-      href={DOWNLOAD_LINKS[platform]}
+      href={downloadLinks[platform]}
       className="text-base sm:text-xl px-6 py-4 rounded-lg bg-handy-pink !text-handy-dark-pink hover:bg-handy-light-pink"
       aria-label={`Download Parrot ${platform === "unknown" ? "for your operating system" : `for ${platform}`}`}
       role="button"
