@@ -15,7 +15,7 @@ Parrot allows you to hear any text read aloud on your computer, providing:
 
 ## Links
 
-- **Website**: [https://parrot.computer](https://parrot.computer)
+- **Website**: [https://parrot.rishiskhare.com](https://parrot.rishiskhare.com)
 - **Main Repository**: [https://github.com/rishiskhare/parrot](https://github.com/rishiskhare/parrot)
 
 ## Contributing
@@ -35,9 +35,9 @@ All commands are run from the root of the project:
 | Command | Action |
 | :-- | :-- |
 | `bun install` | Installs dependencies |
-| `bun dev` | Starts local dev server at `localhost:4321` |
-| `bun build` | Build your production site to `./dist/` |
-| `bun preview` | Preview your build locally, before deploying |
+| `bun run dev` | Starts local dev server at `localhost:4321` |
+| `bun run build` | Build your production site to `./dist/` |
+| `bun run preview` | Preview your build locally, before deploying |
 
 ## License
 
