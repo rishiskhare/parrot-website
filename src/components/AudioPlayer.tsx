@@ -73,9 +73,9 @@ export default function AudioPlayer() {
 
             <audio
                 ref={audioRef}
-                src="/HEARME.wav"
+                src="/HEARME.mp3"
                 className="hidden"
-                preload="auto"
+                preload="none"
             />
         </div>
     );
