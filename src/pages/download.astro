@@ -16,7 +16,9 @@ const { platformDownloads, versionTag } = await getLatestDownloads();
     <div class="flex flex-col items-center gap-6 w-full">
         <Image
             src={platformIcon}
-            width={512}
+            width={256}
+            densities={[1, 2]}
+            priority
             class={"w-64"}
             alt="The Parrot logo, a green icon."
         />
