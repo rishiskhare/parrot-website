@@ -1,7 +1,0 @@
-{
-  "name": "handy-computer-main",
-  "compatibility_date": "2025-04-16",
-  "assets": {
-    "directory": "./dist",
-  },
-}
