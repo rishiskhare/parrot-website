@@ -6,6 +6,17 @@ import Separator from "../components/Separator.astro";
 import { getLatestDownloads } from "../config/latestRelease";
 
 const { downloadLinks } = await getLatestDownloads();
+
+// Tells Google which site name to show in results.
+// https://developers.google.com/search/docs/appearance/site-names
+const siteUrl = new URL("/", Astro.site).href;
+const webSite = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Parrot",
+    alternateName: ["Parrot TTS", "parrot.rishiskhare.com"],
+    url: siteUrl,
+};
 ---
 
 <style>
@@ -15,12 +26,17 @@ const { downloadLinks } = await getLatestDownloads();
 </style>
 
 <MainLayout
-    title="Parrot"
-    description="Parrot is a cross platform, open-source, text-to-speech application for your computer"
+    title="Parrot: Free Offline Text to Speech for Mac, Windows and Linux"
+    description="Select text in any app, press a shortcut, and hear it read aloud in a natural AI voice. Free, open source and offline on macOS, Windows and Linux."
     showHero={true}
     heroTitle="hear any text read aloud"
     heroSubtitle="the free and open source app for text to speech"
 >
+    <script
+        slot="head"
+        type="application/ld+json"
+        set:html={JSON.stringify(webSite)}
+    />
     <div class="flex flex-col items-center gap-12">
         <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 items-center">
             <PlatformDownloadButton downloadLinks={downloadLinks} />

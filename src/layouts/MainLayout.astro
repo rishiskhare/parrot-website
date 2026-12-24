@@ -28,7 +28,8 @@ const {
     canonicalUrl,
 } = Astro.props;
 
-const fullTitle = title === "Parrot" ? title : `${title} | Parrot`;
+// A title that already starts with the site name is used as it is.
+const fullTitle = title.startsWith("Parrot") ? title : `${title} | Parrot`;
 const siteUrl = Astro.site || new URL(Astro.request.url).origin;
 const currentUrl = canonicalUrl || new URL(Astro.request.url).href;
 const fullOgImage = new URL(ogImage, siteUrl).href;
@@ -60,6 +61,9 @@ const fullOgImage = new URL(ogImage, siteUrl).href;
         <meta name="twitter:title" content={fullTitle} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={fullOgImage} />
+
+        <!-- Page-specific head tags, such as structured data -->
+        <slot name="head" />
     </head>
     <body
         class="flex flex-col max-w-[680px] w-full mx-auto px-4 min-h-screen"
